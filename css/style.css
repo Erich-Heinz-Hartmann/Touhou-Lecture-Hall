@@ -1,0 +1,186 @@
+/* ========== CSS 变量 ========== */
+:root {
+    --color-primary: #0527AF;
+    --color-dark: #000033;
+    --color-white: #ffffff;
+    --color-hover-bg: #ddd;
+    --color-hover-text: #000000;
+    --font-body: Bahnschrift, Arial, sans-serif;
+    --font-heading: Bahnschrift, Arial, sans-serif;
+    --max-content-width: calc(100% - 100px);
+    --navbar-height: 60px;
+}
+
+/* ========== 重置 ========== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-body);
+}
+
+/* ========== 背景容器 ========== */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/Shirorei_shrine.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.5;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* ========== 导航栏 ========== */
+.navbar {
+    background: linear-gradient(to right, var(--color-dark), var(--color-primary));
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+.navbar li a {
+    display: block;
+    color: var(--color-white);
+    text-align: center;
+    padding: 20px 30px;
+    text-decoration: none;
+}
+
+.navbar li a:hover {
+    background-color: var(--color-hover-bg);
+    color: var(--color-hover-text);
+}
+
+.navbar li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== 页面头部 ========== */
+.page-header {
+    margin-top: 120px;
+    text-align: center;
+}
+
+/* ========== 内容区块 ========== */
+.content-section {
+    margin-left: 50px;
+    margin-right: 50px;
+    text-align: center;
+}
+
+/* ========== 排版 ========== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-align: center;
+}
+
+h1 { font-size: 4em; }
+h2 { font-size: 3.5em; }
+h3 { font-size: 3em; }
+h4 { font-size: 2.5em; }
+h5 { font-size: 2em; }
+h6 { font-size: 1.5em; }
+
+p, ul, li {
+    font-family: var(--font-body);
+    font-size: 24px;
+    line-height: 1.5;
+}
+
+/* 删除线文本（替代 <s> 标签） */
+.strikethrough {
+    text-decoration: line-through;
+}
+
+/* ========== 图片 ========== */
+.content-img {
+    display: block;
+    margin: 0 auto;
+}
+
+/* ========== 渐入动画 ========== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+h1, .content-img {
+    animation: fadeIn 4s ease-in-out;
+    animation-iteration-count: 1;
+}
+
+/* ========== 页脚 ========== */
+.footer-container {
+    background: linear-gradient(to right, var(--color-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer-container a {
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+.footer-container a:hover {
+    text-decoration: underline;
+}
+
+/* ========== 角色图片网格（characters2.html） ========== */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    width: 80%;
+    margin: auto;
+}
+
+.image-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.image-item:hover .overlay {
+    opacity: 1;
+}
